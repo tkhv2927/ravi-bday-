@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Ravi! 🎂</title>
+<meta name="description" content="A birthday surprise website for Ravi — made with love by your cousin." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div id="balloons-bg" aria-hidden="true"></div>
+
+<!-- Music toggle -->
+<button id="music-btn" class="music-btn" aria-label="Play birthday tune">🎵</button>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero" id="top">
+  <div class="hero-badge">🎉 A Surprise For You 🎉</div>
+  <p class="hero-kicker">Today is all about</p>
+  <h1 class="hero-name" id="hero-name">RAVI</h1>
+  <h2 class="hero-title">
+    <span class="line line-1">Happy</span>
+    <span class="line line-2">Birthday!</span>
+    <span class="cake-emoji">🎂</span>
+  </h2>
+  <p class="hero-sub">To the world's coolest cousin brother —<br>this little corner of the internet was made just for you. 💛</p>
+  <div class="hero-actions">
+    <a href="#gift" class="btn btn-primary">🎁 Open Your Surprise</a>
+    <a href="#cake" class="btn btn-ghost">🎂 Make a Wish</a>
+  </div>
+  <div class="scroll-hint">scroll down ↓</div>
+  <div class="sparkles" aria-hidden="true"><span>✨</span><span>⭐</span><span>✨</span><span>🎈</span><span>✨</span><span>⭐</span><span>✨</span></div>
+</header>
+
+<!-- ══════════ GIFT ══════════ -->
+<section class="section" id="gift">
+  <h3 class="section-title reveal">A Gift For You 🎁</h3>
+  <p class="section-sub reveal">Tap the gift box to open it…</p>
+
+  <div class="gift-wrap reveal">
+    <button class="gift-box" id="gift-box" aria-label="Open the gift box">
+      <span class="gift-lid"></span>
+      <span class="gift-body"><span class="gift-ribbon"></span></span>
+      <span class="gift-bow">🎀</span>
+    </button>
+    <p class="gift-hint" id="gift-hint">👆 tap me!</p>
+  </div>
+
+  <div class="gift-message hidden" id="gift-message">
+    <div class="message-card">
+      <div class="message-emoji">💝</div>
+      <h4>You found it!</h4>
+      <p>
+        Just like this box, your presence makes everything better when it's opened up —
+        fuller, brighter, and full of surprises. Thanks for being the brother I got to
+        choose every single day. Here's to a year as amazing as you are!
+      </p>
+      <button class="btn btn-small" id="more-confetti">🎊 Shower confetti again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CAKE ══════════ -->
+<section class="section section-alt" id="cake">
+  <h3 class="section-title reveal">Make a Wish 🎂</h3>
+  <p class="section-sub reveal">Tap each candle flame to blow it out —<br>then close your eyes and wish for something big!</p>
+
+  <div class="cake-stage reveal">
+    <div class="candles" id="candles">
+      <!-- candles are built by script.js -->
+    </div>
+    <div class="cake">
+      <div class="cake-top">
+        <div class="drips"></div>
+      </div>
+      <div class="cake-mid"><span class="cake-text">HAPPY BIRTHDAY</span></div>
+      <div class="cake-base"><span class="cake-name" id="cake-name">★ RAVI ★</span></div>
+      <div class="cake-plate"></div>
+    </div>
+  </div>
+
+  <p class="candle-status" id="candle-status">5 candles lit 🕯️</p>
+  <div class="cake-actions reveal">
+    <button class="btn btn-primary" id="blow-all">💨 Blow all the candles!</button>
+    <button class="btn btn-ghost hidden" id="relight">🕯️ Light them again</button>
+  </div>
+
+  <div class="wish-reveal hidden" id="wish-reveal">
+    <div class="wish-card">
+      <span class="wish-star">🌟</span>
+      <h4>Your wish is on its way!</h4>
+      <p>May this year bring you everything you wished for — and a few surprises even better than that.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WISH CARDS ══════════ -->
+<section class="section" id="wishes">
+  <h3 class="section-title reveal">6 Wishes For You 💫</h3>
+  <p class="section-sub reveal">Tap a card to flip it over</p>
+
+  <div class="cards-grid">
+    <div class="flip-card reveal" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front c1"><span class="flip-emoji">🚀</span><p>Tap to reveal</p></div>
+        <div class="flip-back"><h4>Big Dreams</h4><p>May every dream you chase this year actually catch up to you.</p></div>
+      </div>
+    </div>
+    <div class="flip-card reveal" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front c2"><span class="flip-emoji">💪</span><p>Tap to reveal</p></div>
+        <div class="flip-back"><h4>Good Health</h4><p>Strong body, calm mind, and energy for all the adventures ahead.</p></div>
+      </div>
+    </div>
+    <div class="flip-card reveal" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front c3"><span class="flip-emoji">💛</span><p>Tap to reveal</p></div>
+        <div class="flip-back"><h4>Great People</h4><p>May your year be surrounded by people who celebrate you like we do.</p></div>
+      </div>
+    </div>
+    <div class="flip-card reveal" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front c4"><span class="flip-emoji">🍰</span><p>Tap to reveal</p></div>
+        <div class="flip-back"><h4>Lots of Cake</h4><p>Obviously. Cake for breakfast, cake for dinner — it's your year.</p></div>
+      </div>
+    </div>
+    <div class="flip-card reveal" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front c5"><span class="flip-emoji">✈️</span><p>Tap to reveal</p></div>
+        <div class="flip-back"><h4>New Adventures</h4><p>Trips, firsts, and stories you'll be telling everyone next birthday.</p></div>
+      </div>
+    </div>
+    <div class="flip-card reveal" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front c6"><span class="flip-emoji">🎉</span><p>Tap to reveal</p></div>
+        <div class="flip-back"><h4>Pure Happiness</h4><p>The simple, everyday kind — because you deserve every bit of it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MEMORIES ══════════ -->
+<section class="section section-alt" id="memories">
+  <h3 class="section-title reveal">Memory Lane 📸</h3>
+  <p class="section-sub reveal">Inside jokes, shared secrets &amp; a thousand moments —<br>here's to the best cousin, partner-in-crime and brother by choice.</p>
+
+  <!-- 📸 TO ADD REAL PHOTOS: save images as photos/photo1.jpg, photo2.jpg … and
+       replace each .polaroid-photo div below with <img src="photos/photo1.jpg" alt="..."> -->
+  <div class="polaroids">
+    <figure class="polaroid p1 reveal">
+      <div class="polaroid-photo ph1"><span>👬</span></div>
+      <figcaption class="handwritten">partners in crime 🕶️</figcaption>
+    </figure>
+    <figure class="polaroid p2 reveal">
+      <div class="polaroid-photo ph2"><span>⚡</span></div>
+      <figcaption class="handwritten">always up to something!</figcaption>
+    </figure>
+    <figure class="polaroid p3 reveal">
+      <div class="polaroid-photo ph3"><span>🏏</span></div>
+      <figcaption class="handwritten">legend on &amp; off the field</figcaption>
+    </figure>
+    <figure class="polaroid p4 reveal">
+      <div class="polaroid-photo ph4"><span>🤣</span></div>
+      <figcaption class="handwritten">that laugh = everything</figcaption>
+    </figure>
+  </div>
+  <p class="photo-note reveal">💡 Tip: send me your favourite photos together and I'll put them right here!</p>
+</section>
+
+<!-- ══════════ LETTER ══════════ -->
+<section class="section" id="letter">
+  <h3 class="section-title reveal">A Letter For You 💌</h3>
+
+  <article class="letter reveal">
+    <p class="letter-greeting handwritten">Dear <span id="letter-name">Ravi</span>,</p>
+    <p>
+      Happy Birthday, brother! 🎂 Today we celebrate the day the world got a little
+      more fun — because it got <strong>you</strong> in it.
+    </p>
+    <p>
+      Thank you for every late-night conversation, every shared secret, every time you
+      showed up when it mattered, and every single laugh in between. Having you as my
+      cousin is luck; having you as my brother is a blessing I never take for granted.
+    </p>
+    <p>
+      I hope this year gives back to you even a fraction of the kindness, energy and
+      joy you give to everyone around you. Big dreams, bigger adventures — and me,
+      right there with you for all of it.
+    </p>
+    <p>The cake is yours, the day is yours, and the confetti never really stops. 🎊</p>
+    <p class="letter-sign">
+      With lots of love &amp; cake 🍰<br>
+      <span class="handwritten signature" id="letter-from">— Your Cousin ❤️</span>
+    </p>
+  </article>
+</section>
+
+<!-- ══════════ FINALE ══════════ -->
+<footer class="finale">
+  <div class="finale-inner reveal">
+    <div class="finale-emoji">🎂🎈🎉</div>
+    <h3 class="finale-title">Once Again,<br><span>Happy Birthday, <span id="finale-name">Ravi</span>!</span></h3>
+    <p class="finale-sub">May your year be as legendary as you are.</p>
+    <button class="btn btn-primary btn-big" id="final-confetti">🎊 Celebrate!</button>
+    <p class="footer-note">Made with 💛 by your favourite cousin &nbsp;•&nbsp; <span id="year"></span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
