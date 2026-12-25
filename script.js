@@ -69,14 +69,17 @@ $$('[data-next]').forEach((b) => b.addEventListener('click', () => goTo(current 
 $$('[data-back]').forEach((b) => b.addEventListener('click', () => goTo(current - 1)));
 updateDots();
 
-/* ═══════════ SCENE 2 · REASONS ═══════════ */
+/* ═══════════ SCENE 2 · REASONS (3D flip cards) ═══════════ */
 const grid = $('#reason-grid');
 CONFIG.reasons.forEach((r) => {
   const card = document.createElement('button');
-  card.className = 'reason';
+  card.className = 'reason tilt';
   card.setAttribute('aria-expanded', 'false');
-  card.innerHTML = `<span class="reason-title">${r.title}</span><span class="reason-text">${r.text}</span>`;
-  card.addEventListener('click', () => card.setAttribute('aria-expanded', String(card.getAttribute('aria-expanded') !== 'true')));
+  card.innerHTML = `<span class="reason-inner"><span class="face front"><span class="reason-title">${r.title}</span><span class="hint">Select</span></span><span class="face back"><span class="reason-text">${r.text}</span></span></span>`;
+  card.addEventListener('click', () => {
+    const on = card.getAttribute('aria-expanded') !== 'true';
+    card.setAttribute('aria-expanded', String(on));
+  });
   grid.appendChild(card);
 });
 
@@ -144,3 +147,41 @@ $('#replay-btn').addEventListener('click', () => {
   letterStarted = false;
   goTo(0);
 });
+
+/* ═══════════ 3D EFFECTS ═══════════ */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Floating glossy spheres drifting at different depths
+(function spawnBubbles() {
+  const wrap = $('#bubbles');
+  if (!wrap || reduceMotion) return;
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('span');
+    const size = 24 + Math.random() * 90;
+    b.className = 'sphere';
+    b.style.width = b.style.height = size + 'px';
+    b.style.left = (Math.random() * 100) + '%';
+    b.style.animationDuration = (14 + Math.random() * 18) + 's';
+    b.style.animationDelay = (-Math.random() * 20) + 's';
+    b.style.setProperty('--depth', (Math.random() * 120 - 60) + 'px');
+    wrap.appendChild(b);
+  }
+})();
+
+// Tilt toward the pointer with a moving glare
+function bindTilt(el, max = 14) {
+  const onMove = (e) => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--rx', ((0.5 - y) * max).toFixed(2) + 'deg');
+    el.style.setProperty('--ry', ((x - 0.5) * max).toFixed(2) + 'deg');
+    el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+    el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  };
+  const onLeave = () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
+  el.addEventListener('pointermove', onMove);
+  el.addEventListener('pointerleave', onLeave);
+}
+if (!reduceMotion) {
+  document.querySelectorAll('.tilt, .tilt-zone').forEach((el) => bindTilt(el, el.classList.contains('tilt-zone') ? 10 : 14));
+}

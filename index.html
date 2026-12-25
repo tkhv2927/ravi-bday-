@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday, Ravi</title>
 <meta name="description" content="A birthday tribute to Ravi, from his cousin.">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <button id="music-btn" aria-label="Toggle music">♪</button>
 
@@ -25,7 +26,7 @@
   <!-- ═══ SCENE 1 · HERO ═══ -->
   <section class="scene" id="scene-1">
     <button class="back-btn" data-back>← Back</button>
-    <div class="orbit-wrap">
+    <div class="orbit-wrap tilt-zone" id="orbit">
       <div class="orbit-center bubble-photo glossy bg-photo4"><span class="rim"></span></div>
       <div class="orbit-ring">
         <div class="satellite sat-pos1"><div class="bubble-photo glossy sat-in bg-photo1"><span class="rim"></span></div></div>
@@ -54,10 +55,10 @@
     <h2 class="scene-title">Memories</h2>
     <p class="scene-sub">Select a photograph to view it in full.</p>
     <div class="glass-grid">
-      <div class="bubble-photo glassb" data-photo="photos/photo1.jpg" data-caption="Blessings and pooja"><div class="inner-photo bg-photo1"></div></div>
-      <div class="bubble-photo glassb" data-photo="photos/photo2.jpg" data-caption="Temple visit"><div class="inner-photo bg-photo2"></div></div>
-      <div class="bubble-photo glassb" data-photo="photos/photo3.jpg" data-caption="Family at the temple"><div class="inner-photo bg-photo3"></div></div>
-      <div class="bubble-photo glassb" data-photo="photos/photo4.jpg" data-caption="Ravi"><div class="inner-photo bg-photo4"></div></div>
+      <div class="bubble-photo glassb tilt" data-photo="photos/photo1.jpg" data-caption="Blessings and pooja"><div class="inner-photo bg-photo1"></div></div>
+      <div class="bubble-photo glassb tilt" data-photo="photos/photo2.jpg" data-caption="Temple visit"><div class="inner-photo bg-photo2"></div></div>
+      <div class="bubble-photo glassb tilt" data-photo="photos/photo3.jpg" data-caption="Family at the temple"><div class="inner-photo bg-photo3"></div></div>
+      <div class="bubble-photo glassb tilt" data-photo="photos/photo4.jpg" data-caption="Ravi"><div class="inner-photo bg-photo4"></div></div>
     </div>
     <blockquote class="family-quote">
       <p class="quote-text">“My family comes first,<br>remaining is secondary.”</p>
@@ -109,6 +110,6 @@
   <button class="lb-close" id="lb-close">Close</button>
 </div>
 
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

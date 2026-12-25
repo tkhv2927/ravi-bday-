@@ -21,7 +21,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 [hidden] { display: none !important; }
 
-main { max-width: 720px; margin: 0 auto; padding: 72px 20px 60px; }
+main { max-width: 720px; margin: 0 auto; padding: 72px 20px 60px; position: relative; z-index: 1; perspective: 1400px; }
 
 /* top progress dots */
 .progress { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; gap: 8px; }
@@ -35,8 +35,8 @@ main { max-width: 720px; margin: 0 auto; padding: 72px 20px 60px; }
 
 /* scenes */
 .scene { display: none; text-align: center; }
-.scene.active { display: block; animation: sceneIn .5s ease; }
-@keyframes sceneIn { from { opacity: 0; } to { opacity: 1; } }
+.scene.active { display: block; animation: pageTurn .9s cubic-bezier(.2,.7,.2,1) both; transform-origin: left center; }
+@keyframes pageTurn { from { opacity: 0; transform: rotateY(-70deg) translateX(-40px); } to { opacity: 1; transform: none; } }
 .scene-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 6vw, 2.5rem); margin: 6px 0 6px; }
 .scene-sub { color: var(--muted); margin-bottom: 26px; }
 .eyebrow { font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
@@ -146,6 +146,80 @@ main { max-width: 720px; margin: 0 auto; padding: 72px 20px 60px; }
 .lightbox p { margin-top: 14px; font-family: var(--serif); font-style: italic; color: var(--gold-soft); }
 .lb-close { margin-top: 16px; padding: 9px 26px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); letter-spacing: .1em; text-transform: uppercase; font-size: .75rem; }
 
+
+
+/* ═══════════ 3D EFFECTS ═══════════ */
+
+/* floating glossy spheres in the background */
+.bubbles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; perspective: 900px; }
+.sphere {
+  position: absolute; bottom: -140px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.85) 0 6%, rgba(230,211,165,.35) 18%, rgba(201,168,106,.12) 55%, rgba(201,168,106,.04) 75%, transparent 80%);
+  box-shadow: inset -6px -8px 14px rgba(0,0,0,.35), inset 4px 4px 10px rgba(255,255,255,.15), 0 0 18px rgba(201,168,106,.08);
+  opacity: .8; animation: float3d linear infinite; will-change: transform;
+}
+@keyframes float3d {
+  0%   { transform: translate3d(0, 0, var(--depth)) rotateX(0deg) rotateY(0deg); }
+  50%  { transform: translate3d(30px, -55vh, var(--depth)) rotateX(180deg) rotateY(90deg); }
+  100% { transform: translate3d(-20px, -115vh, var(--depth)) rotateX(360deg) rotateY(180deg); }
+}
+
+/* 3D rotation following the pointer, with a glare */
+.tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .35s ease; position: relative; }
+.tilt::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.28), transparent 55%);
+  opacity: 0; transition: opacity .3s;
+}
+.tilt:hover::after { opacity: 1; }
+.tilt-zone { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease; }
+
+/* opening title rises in 3D */
+.opener-title { animation: rise3d 1.1s cubic-bezier(.2,.7,.2,1) both; }
+#scene-0 .eyebrow { animation: rise3d .9s .1s both; }
+#scene-0 .scene-sub { animation: rise3d .9s .35s both; }
+#scene-0 .next-btn { animation: rise3d .9s .55s both; }
+@keyframes rise3d { from { opacity: 0; transform: translate3d(0, 28px, -160px) rotateX(35deg); } to { opacity: 1; transform: none; } }
+
+/* orbit hero: bubbles spin in depth */
+.orbit-wrap { transform-style: preserve-3d; }
+.orbit-ring { transform-style: preserve-3d; }
+.satellite { transform-style: preserve-3d; }
+.glossy { transform-style: preserve-3d; }
+
+/* quote lifts forward in 3D */
+.scene.active .quote-text { animation: rise3d 1.2s .25s both; }
+.scene.active .family-quote cite { animation: rise3d 1s .55s both; }
+
+/* qualities as 3D flip cards */
+.reason { perspective: 900px; background: none; border: none; padding: 0; min-height: 130px; }
+.reason-inner { position: relative; display: block; width: 100%; min-height: 130px; transition: transform .8s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+.reason[aria-expanded="true"] .reason-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 22px 20px; border-radius: 10px; border: 1px solid var(--line); backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--ink-2); text-align: left; }
+.face.back { transform: rotateY(180deg); background: #1f2633; border-color: var(--gold); }
+.reason-title { font-family: var(--serif); font-size: 1.12rem; color: var(--gold-soft); }
+.hint { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+.reason-text { color: var(--text); font-size: .95rem; line-height: 1.55; }
+.reason:hover .face.front { border-color: var(--gold); }
+.reason-grid { gap: 18px; }
+.reason { display: block; }
+
+/* memory bubbles get depth on hover */
+.glassb { transform-style: preserve-3d; }
+.glassb .inner-photo { transform: translateZ(28px); transition: transform .4s; }
+.glassb:hover .inner-photo { transform: translateZ(44px); }
+
+/* envelope lifts in 3D when opened */
+.envelope { perspective: 900px; transform-style: preserve-3d; transition: transform .8s; }
+.envelope.open { transform: rotateX(-8deg) translateY(-6px); }
+.letter-paper { animation: rise3d .9s .5s both; }
+
+/* buttons press down in 3D */
+.next-btn { transform-style: preserve-3d; box-shadow: 0 6px 0 rgba(120,90,40,.55), 0 10px 22px rgba(0,0,0,.35); transition: transform .15s, box-shadow .15s, background .3s, color .3s; }
+.next-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.next-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 rgba(120,90,40,.55), 0 4px 10px rgba(0,0,0,.35); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .scene.active { animation: none !important; }
 }
