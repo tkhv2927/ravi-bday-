@@ -177,10 +177,10 @@ $$('.pop-bubble').forEach(b => b.addEventListener('click', () => {
 $$('.glassb').forEach(b => b.addEventListener('click', () => {
   $('#lightbox-img').src = b.dataset.photo;
   $('#lightbox-cap').textContent = b.dataset.caption;
-  $('#lightbox').hidden = false;
+  $('#lightbox').style.display = 'flex';
 }));
-$('#lb-close').addEventListener('click', () => $('#lightbox').hidden = true);
-$('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') $('#lightbox').hidden = true; });
+$('#lb-close').addEventListener('click', () => $('#lightbox').style.display = 'none');
+$('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') $('#lightbox').style.display = 'none'; });
 
 /* ═══════════ SCENE 4 · CAKE + MIC ═══════════ */
 const candlesEl = $('#candles');
