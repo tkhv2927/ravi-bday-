@@ -4,112 +4,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday, Ravi</title>
-<meta name="description" content="A birthday tribute to Ravi, from his cousin.">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
-<div class="bubbles" id="bubbles" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-<button id="music-btn" aria-label="Toggle music">♪</button>
-
-<main id="app">
-
-  <!-- ═══ SCENE 0 · OPENING ═══ -->
-  <section class="scene active" id="scene-0">
-    <p class="eyebrow">A birthday tribute</p>
-    <h1 class="opener-title">For <span>Ravi</span></h1>
-    <p class="scene-sub">A few moments, made for you.</p>
-    <button class="next-btn" data-next>Begin</button>
-  </section>
-
-  <!-- ═══ SCENE 1 · HERO ═══ -->
-  <section class="scene" id="scene-1">
-    <button class="back-btn" data-back>← Back</button>
-    <div class="orbit-wrap tilt-zone" id="orbit">
-      <div class="orbit-center bubble-photo glossy bg-photo4"><span class="rim"></span></div>
-      <div class="orbit-ring">
-        <div class="satellite sat-pos1"><div class="bubble-photo glossy sat-in bg-photo1"><span class="rim"></span></div></div>
-        <div class="satellite sat-pos2"><div class="bubble-photo glossy sat-in bg-photo3"><span class="rim"></span></div></div>
-        <div class="satellite sat-pos3"><div class="bubble-photo glossy sat-in bg-photo2"><span class="rim"></span></div></div>
-        <div class="satellite sat-pos4"><div class="bubble-photo glossy sat-in bg-photo1"><span class="rim"></span></div></div>
-      </div>
+<!-- ═══ 1 · LIFT ENTRANCE ═══ -->
+<section class="screen active" id="s-lift">
+  <div class="lift">
+    <div class="lift-display" id="floor">G</div>
+    <div class="lift-doors" id="doors">
+      <div class="door left"></div>
+      <div class="door right"></div>
     </div>
-    <h1 class="hero-name">Happy Birthday,<br><span>Ravi</span></h1>
-    <p class="hero-sub">With love and gratitude from your cousin.</p>
-    <button class="next-btn" data-next>Continue</button>
-  </section>
+  </div>
+  <button class="btn" id="call-lift">Call the lift</button>
+</section>
 
-  <!-- ═══ SCENE 2 · REASONS ═══ -->
-  <section class="scene" id="scene-2">
-    <button class="back-btn" data-back>← Back</button>
-    <h2 class="scene-title">Qualities I Admire</h2>
-    <p class="scene-sub">Select each one to read more.</p>
-    <div class="reason-grid" id="reason-grid"></div>
-    <button class="next-btn" id="reasons-next" data-next>Continue</button>
-  </section>
+<!-- ═══ 2 · WELCOME ═══ -->
+<section class="screen" id="s-welcome">
+  <p class="small">Birthday floor</p>
+  <h1 class="big">Happy Birthday,<br><span>Ravi</span></h1>
+  <div class="row">
+    <button class="btn" data-go="s-photos">See photos</button>
+  </div>
+</section>
 
-  <!-- ═══ SCENE 3 · MEMORY LANE ═══ -->
-  <section class="scene" id="scene-3">
-    <button class="back-btn" data-back>← Back</button>
-    <h2 class="scene-title">Memories</h2>
-    <p class="scene-sub">Select a photograph to view it in full.</p>
-    <div class="glass-grid">
-      <div class="bubble-photo glassb tilt" data-photo="photos/photo1.jpg" data-caption="Blessings and pooja"><div class="inner-photo bg-photo1"></div></div>
-      <div class="bubble-photo glassb tilt" data-photo="photos/photo2.jpg" data-caption="Temple visit"><div class="inner-photo bg-photo2"></div></div>
-      <div class="bubble-photo glassb tilt" data-photo="photos/photo3.jpg" data-caption="Family at the temple"><div class="inner-photo bg-photo3"></div></div>
-      <div class="bubble-photo glassb tilt" data-photo="photos/photo4.jpg" data-caption="Ravi"><div class="inner-photo bg-photo4"></div></div>
-    </div>
-    <blockquote class="family-quote">
-      <p class="quote-text">“My family comes first,<br>remaining is secondary.”</p>
-      <cite>— Ravi</cite>
-    </blockquote>
-    <button class="next-btn" data-next>Continue</button>
-  </section>
+<!-- ═══ 3 · PHOTOS ═══ -->
+<section class="screen" id="s-photos">
+  <h2 class="title">Photos</h2>
+  <div class="grid">
+    <button class="pic" data-photo="photos/photo1.jpg" data-cap="Blessings"><img src="photos/photo1.jpg" alt="Blessings" style="object-position:50% 15%"></button>
+    <button class="pic" data-photo="photos/photo2.jpg" data-cap="Temple"><img src="photos/photo2.jpg" alt="Temple" style="object-position:78% 25%"></button>
+    <button class="pic" data-photo="photos/photo3.jpg" data-cap="Family"><img src="photos/photo3.jpg" alt="Family" style="object-position:36% 25%"></button>
+    <button class="pic" data-photo="photos/photo4.jpg" data-cap="Ravi"><img src="photos/photo4.jpg" alt="Ravi" style="object-position:32% 18%"></button>
+  </div>
+  <div class="row">
+    <button class="btn" data-go="s-quiz">Next</button>
+  </div>
+</section>
 
-  <!-- ═══ SCENE 4 · QUIZ ═══ -->
-  <section class="scene" id="scene-4">
-    <button class="back-btn" data-back>← Back</button>
-    <h2 class="scene-title">A Short Quiz</h2>
-    <div class="quiz-card" id="quiz-card"></div>
-    <button class="next-btn" data-next>Continue</button>
-  </section>
+<!-- ═══ 4 · QUIZ ═══ -->
+<section class="screen" id="s-quiz">
+  <h2 class="title">Quick quiz</h2>
+  <p class="small" id="q-count">Question 1 of 3</p>
+  <p class="question" id="q-text"></p>
+  <div class="options" id="q-opts"></div>
+  <p class="small" id="q-result"></p>
+  <div class="row" id="quiz-next" hidden>
+    <button class="btn" data-go="s-end">Next</button>
+  </div>
+</section>
 
-  <!-- ═══ SCENE 5 · LETTER ═══ -->
-  <section class="scene" id="scene-5">
-    <button class="back-btn" data-back>← Back</button>
-    <h2 class="scene-title">A Note for You</h2>
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
-      <div class="env-back"></div>
-      <div class="env-letter"></div>
-      <div class="env-flap"></div>
-      <div class="env-front"></div>
-    </div>
-    <p class="tap-hint" id="env-hint">Select the envelope to open it.</p>
-    <div class="letter-paper" id="letter-paper" hidden>
-      <p class="letter-text" id="letter-text"></p>
-    </div>
-    <button class="next-btn" data-next>Continue</button>
-  </section>
+<!-- ═══ 5 · END ═══ -->
+<section class="screen" id="s-end">
+  <h1 class="big"><span>Ravi</span></h1>
+  <p class="small">Happy Birthday!</p>
+  <div class="row">
+    <button class="btn" id="again">Start again</button>
+  </div>
+</section>
 
-  <!-- ═══ SCENE 6 · CLOSING ═══ -->
-  <section class="scene" id="scene-6">
-    <h1 class="hero-name finale-title">Happy Birthday,<br><span>Ravi</span></h1>
-    <p class="hero-sub">Wishing you a year of good health, peace and happiness.</p>
-    <div class="finale-btns">
-      <button class="next-btn" id="replay-btn">Start Again</button>
-    </div>
-    <p class="made-note">With love, from your cousin</p>
-  </section>
-
-</main>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
-  <img id="lightbox-img" alt="">
-  <p id="lightbox-cap"></p>
-  <button class="lb-close" id="lb-close">Close</button>
+<div class="viewer" id="viewer" hidden>
+  <img id="viewer-img" alt="">
+  <p id="viewer-cap"></p>
+  <button class="btn" id="viewer-close">Close</button>
 </div>
 
-<script src="script.js?v=8"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>
