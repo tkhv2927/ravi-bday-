@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ravi! 🎂</title>
+<meta name="description" content="A little interactive birthday surprise for Ravi — made with love.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+<canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+<button id="music-btn" aria-label="Toggle music">🎵</button>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- ═══ SCENE 0 · OPENER ═══ -->
+  <section class="scene active" id="scene-0">
+    <div class="opener">
+      <div class="loader-wrap">
+        <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+        <p class="loader-text" id="loader-text">finding the birthday person…</p>
+      </div>
+      <div class="gift-stage" id="gift-stage" hidden>
+        <h1 class="opener-title">A surprise is waiting<br>for you, <span>Ravi</span>! 🎁</h1>
+        <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open your surprise">
+          <div class="gift-lid"></div>
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+        </div>
+        <p class="tap-hint">👆 Tap the gift to open your surprise!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SCENE 1 · HERO ORBIT ═══ -->
+  <section class="scene" id="scene-1">
+    <button class="back-btn" data-back>← Back</button>
+    <div class="orbit-wrap">
+      <div class="orbit-center bubble-photo glossy bg-photo4"><span class="rim"></span><span class="label">Ravi ★</span></div>
+      <div class="orbit-ring">
+        <div class="satellite sat-pos1"><div class="bubble-photo glossy sat-in bg-photo1"><span class="rim"></span></div></div>
+        <div class="satellite sat-pos2"><div class="bubble-photo glossy sat-in bg-photo3"><span class="rim"></span></div></div>
+        <div class="satellite sat-pos3"><div class="bubble-photo glossy sat-in bg-photo2"><span class="rim"></span></div></div>
+        <div class="satellite sat-pos4"><div class="bubble-photo glossy sat-in bg-photo1"><span class="rim"></span></div></div>
+      </div>
+    </div>
+    <h1 class="hero-name">Happy Birthday<br><span>Ravi!</span> 🎉</h1>
+    <p class="hero-sub">A little universe of love, made just for you ✨</p>
+    <button class="next-btn" data-next>Let's Celebrate 🎈</button>
+  </section>
+
+  <!-- ═══ SCENE 2 · BALLOON POP ═══ -->
+  <section class="scene" id="scene-2">
+    <button class="back-btn" data-back>← Back</button>
+    <h2 class="scene-title">Pop the Bubbles! 🫧</h2>
+    <p class="scene-sub">6 bubbles, 6 reasons you're amazing.<br>Pop them all to continue!</p>
+    <div class="bubble-grid" id="bubble-grid">
+      <div class="bubble-photo glossy bg-photo4 pop-bubble" data-wish="0"><span class="rim"></span><span class="label">Ravi ★</span></div>
+      <div class="bubble-photo glossy bg-photo1 pop-bubble" data-wish="1"><span class="rim"></span><span class="label">Blessings</span></div>
+      <div class="bubble-photo glossy bg-photo3 pop-bubble" data-wish="2"><span class="rim"></span><span class="label">Family</span></div>
+      <div class="bubble-photo glossy bg-photo2 pop-bubble" data-wish="3"><span class="rim"></span><span class="label">Temple</span></div>
+      <div class="bubble-photo glossy bg-photo1 pop-bubble" data-wish="4"><span class="rim"></span><span class="label">Brothers</span></div>
+      <div class="bubble-photo glossy bg-photo3 pop-bubble" data-wish="5"><span class="rim"></span><span class="label">Party!</span></div>
+    </div>
+    <div class="wish-card" id="wish-card"><p>👆 Tap a bubble to pop it!</p></div>
+    <p class="pop-progress" id="pop-progress">0 / 6 popped</p>
+    <button class="next-btn" id="balloon-next" data-next disabled>Next ➜</button>
+  </section>
+
+  <!-- ═══ SCENE 3 · MEMORY LANE ═══ -->
+  <section class="scene" id="scene-3">
+    <button class="back-btn" data-back>← Back</button>
+    <h2 class="scene-title">Memory Lane 📸</h2>
+    <p class="scene-sub">Tap a crystal bubble to see the memory full-screen.</p>
+    <div class="glass-grid">
+      <div class="bubble-photo glassb" data-photo="photos/photo1.jpg" data-caption="Blessings &amp; Pooja 🙏"><div class="inner-photo bg-photo1"></div><span class="label">Blessings</span></div>
+      <div class="bubble-photo glassb" data-photo="photos/photo2.jpg" data-caption="Temple Moments 🛕"><div class="inner-photo bg-photo2"></div><span class="label">Temple</span></div>
+      <div class="bubble-photo glassb" data-photo="photos/photo3.jpg" data-caption="Family Love ❤️"><div class="inner-photo bg-photo3"></div><span class="label">Family</span></div>
+      <div class="bubble-photo glassb" data-photo="photos/photo4.jpg" data-caption="Ravi — Birthday Star ⭐"><div class="inner-photo bg-photo4"></div><span class="label">Ravi ★</span></div>
+    </div>
+    <blockquote class="family-quote">
+      <div class="quote-mark">&ldquo;</div>
+      <p class="quote-text">My family comes first,<br>remaining is secondary.</p>
+      <cite>— Ravi <span>· his personal wish &amp; quote ❤️</span></cite>
+    </blockquote>
+    <button class="next-btn" data-next>Next ➜</button>
+  </section>
+
+  <!-- ═══ SCENE 4 · CAKE ═══ -->
+  <section class="scene" id="scene-4">
+    <button class="back-btn" data-back>← Back</button>
+    <h2 class="scene-title">Make a Wish! 🕯️</h2>
+    <p class="scene-sub">Blow the candles — with your mic 🎤 or by tapping each flame.</p>
+    <div class="cake-wrap" id="cake-wrap">
+      <div class="candles" id="candles"></div>
+      <div class="tier tier3"></div>
+      <div class="tier tier2"></div>
+      <div class="tier tier1"></div>
+      <div class="plate"></div>
+    </div>
+    <div class="blow-meter" id="blow-meter" hidden><div class="blow-fill" id="blow-fill"></div></div>
+    <p class="cake-status" id="cake-status">5 candles are lit… make your wish! ✨</p>
+    <div class="cake-btns">
+      <button class="mini-btn" id="mic-btn">🎤 Blow with Mic</button>
+      <button class="mini-btn" id="relight-btn" hidden>🔥 Relight</button>
+    </div>
+    <div class="secret-note" id="secret-note" hidden>
+      <h3>🎉 Your wish is sealed!</h3>
+      <p>Secret note: You are loved beyond measure, Ravi. May every candle you blow out bring a dream come true. ❤️</p>
+    </div>
+    <button class="next-btn" id="cake-next" data-next disabled>Next ➜</button>
+  </section>
+
+  <!-- ═══ SCENE 5 · SCRATCH CARD ═══ -->
+  <section class="scene" id="scene-5">
+    <button class="back-btn" data-back>← Back</button>
+    <h2 class="scene-title">A Hidden Surprise ✨</h2>
+    <p class="scene-sub">Scratch the golden card to reveal your secret!</p>
+    <div class="scratch-wrap">
+      <div class="scratch-under">
+        <div class="scratch-msg">🎉 You found it!<br><strong>Ravi, may your year be as golden as this card!</strong><br>Keep shining, superstar ✨</div>
+      </div>
+      <canvas id="scratch-canvas" width="340" height="220"></canvas>
+    </div>
+    <button class="next-btn" data-next>Next ➜</button>
+  </section>
+
+  <!-- ═══ SCENE 6 · QUIZ ═══ -->
+  <section class="scene" id="scene-6">
+    <button class="back-btn" data-back>← Back</button>
+    <h2 class="scene-title">How Well Do You Know Ravi? 🧠</h2>
+    <div class="quiz-card" id="quiz-card"></div>
+    <button class="next-btn" data-next>Next ➜</button>
+  </section>
+
+  <!-- ═══ SCENE 7 · LETTER ═══ -->
+  <section class="scene" id="scene-7">
+    <button class="back-btn" data-back>← Back</button>
+    <h2 class="scene-title">One More Thing… 💌</h2>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+      <div class="env-back"></div>
+      <div class="env-letter"><span>💌</span></div>
+      <div class="env-flap"></div>
+      <div class="env-front"></div>
+    </div>
+    <p class="tap-hint" id="env-hint">👆 Tap the envelope to open your letter</p>
+    <div class="letter-paper" id="letter-paper" hidden>
+      <p class="letter-text" id="letter-text"></p>
+    </div>
+    <button class="next-btn" data-next>Next ➜</button>
+  </section>
+
+  <!-- ═══ SCENE 8 · COUPONS + QUESTION ═══ -->
+  <section class="scene" id="scene-8">
+    <button class="back-btn" data-back>← Back</button>
+    <h2 class="scene-title">Your Birthday Coupons 🎟️</h2>
+    <p class="scene-sub">Tap a coupon to redeem it — valid forever!</p>
+    <div class="coupon-grid" id="coupon-grid"></div>
+    <div class="question-box">
+      <h3>One last question…</h3>
+      <p>Will you celebrate with us today? 🎉</p>
+      <div class="q-btns">
+        <button class="mini-btn yes-btn" id="yes-btn">YES! 🎉</button>
+        <button class="mini-btn no-btn" id="no-btn">No</button>
+      </div>
+      <p class="q-msg" id="q-msg"></p>
+    </div>
+    <button class="next-btn" data-next>Next ➜</button>
+  </section>
+
+  <!-- ═══ SCENE 9 · FINALE ═══ -->
+  <section class="scene" id="scene-9">
+    <div class="finale-bubbles" aria-hidden="true">
+      <span class="fb fb1"></span><span class="fb fb2"></span><span class="fb fb3"></span>
+      <span class="fb fb4"></span><span class="fb fb5"></span><span class="fb fb6"></span>
+    </div>
+    <h1 class="hero-name finale-title">Happy Birthday,<br><span>Ravi!</span> 🎉</h1>
+    <p class="hero-sub">Tap anywhere for fireworks! 🎆</p>
+    <div class="finale-btns">
+      <button class="next-btn" id="cert-btn">📜 Download Certificate</button>
+      <button class="next-btn ghost" id="replay-btn">↺ Replay Surprise</button>
+    </div>
+    <p class="made-note">Made with ❤️ by Your Cousin</p>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img id="lightbox-img" alt="Memory photo">
+  <p id="lightbox-cap"></p>
+  <button class="lb-close" id="lb-close">✕ Close</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

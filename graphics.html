@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Bubble Graphics Review — Ravi's Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd166;--pink:#ff6b9d;--violet:#a06cd5;--teal:#4ecdc4;--cream:#fff6e9}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--cream);background:radial-gradient(1000px 700px at 80% -10%,#4a2a6b 0%,transparent 55%),radial-gradient(900px 700px at 10% 110%,#1d4e5e 0%,transparent 55%),linear-gradient(160deg,#0f0c29,#302b63 55%,#24243e);min-height:100vh;overflow-x:hidden}
+::selection{background:var(--pink)}
+h1,h2,h3{font-family:'Fredoka',sans-serif}
+a{color:inherit}
+
+/* drop overlay */
+#drop-overlay{position:fixed;inset:14px;border:3px dashed var(--gold);border-radius:28px;background:rgba(15,12,41,.88);z-index:200;display:none;align-items:center;justify-content:center;text-align:center;font-family:'Fredoka';font-size:clamp(1.4rem,5vw,2.4rem);pointer-events:none}
+body.dragging #drop-overlay{display:flex}
+
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 80px}
+.hero{text-align:center;padding:26px 10px 8px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);padding:7px 18px;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.1rem,8vw,4rem);font-weight:700;margin:18px 0 8px;background:linear-gradient(92deg,var(--gold),var(--pink),var(--violet),var(--teal));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero p{font-weight:300;opacity:.9;max-width:620px;margin:0 auto}
+.upload-box{margin:24px auto 6px;max-width:640px;background:rgba(255,255,255,.08);border:1.5px dashed rgba(255,255,255,.45);border-radius:20px;padding:22px;text-align:center}
+.upload-box .big{font-size:2rem}
+.upload-box p{font-size:.92rem;opacity:.85;margin:6px 0 14px}
+.btn{font-family:'Fredoka';font-weight:600;border:none;cursor:pointer;border-radius:999px;padding:13px 26px;font-size:1rem;text-decoration:none;display:inline-block;transition:transform .18s,box-shadow .18s}
+.btn-primary{background:linear-gradient(92deg,var(--pink),var(--gold));color:#2b1020;box-shadow:0 10px 24px rgba(255,107,157,.4)}
+.btn-primary:hover{transform:translateY(-2px) scale(1.03)}
+.btn-ghost{background:rgba(255,255,255,.1);color:var(--cream);border:2px solid rgba(255,255,255,.4)}
+.btn:active{transform:scale(.96)}
+.verdict-strip{margin:22px auto 0;max-width:760px;background:linear-gradient(92deg,rgba(255,209,102,.16),rgba(255,107,157,.16));border:1px solid rgba(255,209,102,.5);border-radius:18px;padding:16px 20px;font-size:.95rem}
+.verdict-strip strong{color:var(--gold)}
+
+section{margin-top:70px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 8px}
+.sec-head .rank{display:inline-block;font-family:'Fredoka';font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:12px}
+.rank.best{background:linear-gradient(92deg,var(--gold),var(--pink));color:#2b1020}
+.rank.good{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4)}
+.sec-head h2{font-size:clamp(1.6rem,6vw,2.4rem);margin-bottom:8px}
+.sec-head p{font-weight:300;opacity:.85;font-size:.96rem}
+.stage{margin-top:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:38px 18px 26px;display:flex;flex-wrap:wrap;gap:34px;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.stage .hint{width:100%;text-align:center;font-size:.82rem;opacity:.65;margin-top:-6px}
+.stars-bg{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 14%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 55% 70%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 32% 84%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 90% 62%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 40%,#fff7 50%,transparent 51%)}
+
+/* ───────── shared bubble photo holder ───────── */
+.bubble-photo{position:relative;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;flex:none}
+.bubble-photo .em{font-size:3.4rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));transition:opacity .3s;z-index:1}
+.bubble-photo.has-photo .em{display:none}
+.bubble-photo .label{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;z-index:3;white-space:nowrap}
+
+/* ════════ STYLE 1 · GLOSSY 3D BUBBLES ════════ */
+.glossy{border-radius:50%;border:3px solid rgba(255,255,255,.65);
+  box-shadow:inset -22px -22px 34px rgba(0,0,0,.35),inset 14px 14px 26px rgba(255,255,255,.45),inset -6px -6px 14px rgba(255,255,255,.25),0 24px 38px rgba(0,0,0,.45);
+  animation:floaty 4.5s ease-in-out infinite}
+.glossy::before{content:'';position:absolute;top:9%;left:13%;width:42%;height:26%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.05));transform:rotate(-24deg);filter:blur(1px);z-index:2;pointer-events:none}
+.glossy::after{content:'';position:absolute;bottom:10%;right:14%;width:20%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.5),transparent);z-index:2;pointer-events:none}
+.glossy .rim{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.15),inset -10px -14px 22px var(--rim,rgba(255,107,157,.45));z-index:2;pointer-events:none}
+.glossy.s1{width:205px;height:205px;--rim:rgba(255,107,157,.55);background-image:linear-gradient(145deg,#ffd166,#ff6b9d)}
+.glossy.s2{width:150px;height:150px;--rim:rgba(78,205,196,.55);background-image:linear-gradient(145deg,#4ecdc4,#4361ee);animation-delay:.7s;animation-duration:5.2s}
+.glossy.s3{width:128px;height:128px;--rim:rgba(255,209,102,.6);background-image:linear-gradient(145deg,#ff9f45,#ff6b9d);animation-delay:1.3s;animation-duration:3.9s}
+.glossy.s4{width:105px;height:105px;--rim:rgba(160,108,213,.6);background-image:linear-gradient(145deg,#a06cd5,#ff8fab);animation-delay:2s;animation-duration:4.8s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-16px) rotate(1.4deg)}}
+.bubble-photo.popping{animation:popAnim .45s ease forwards!important}
+@keyframes popAnim{35%{transform:scale(1.28)}100%{transform:scale(0);opacity:0}}
+.burst-bit{position:absolute;font-size:1.1rem;pointer-events:none;z-index:30;animation:burstFly .7s ease-out forwards}
+@keyframes burstFly{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(1.4);opacity:0}}
+
+/* ════════ STYLE 2 · GLASS / CRYSTAL BUBBLES ════════ */
+.glassb{border-radius:50%;background:rgba(255,255,255,.07);backdrop-filter:blur(3px) saturate(1.4);-webkit-backdrop-filter:blur(3px) saturate(1.4);border:1.5px solid rgba(255,255,255,.45);
+  box-shadow:inset 0 0 24px rgba(255,255,255,.18),inset -14px -18px 28px rgba(160,108,213,.35),0 22px 36px rgba(0,0,0,.4);animation:floaty 5.5s ease-in-out infinite}
+.glassb .inner-photo{position:absolute;inset:11%;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.glassb .inner-photo .em{font-size:2.8rem}
+.glassb::before{content:'';position:absolute;inset:-2px;border-radius:50%;padding:2px;background:conic-gradient(from 120deg,transparent,rgba(255,209,102,.85),transparent 32%,rgba(78,205,196,.85),transparent 62%,rgba(255,107,157,.85),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinSlow 7s linear infinite;z-index:4;pointer-events:none}
+.glassb::after{content:'';position:absolute;top:7%;left:12%;width:46%;height:24%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.9),transparent);transform:rotate(-22deg);z-index:4;pointer-events:none;filter:blur(1px)}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.glassb.g1{width:200px;height:200px}
+.glassb.g2{width:140px;height:140px;animation-delay:1s;animation-duration:6.2s}
+.glassb.g3{width:112px;height:112px;animation-delay:1.8s;animation-duration:4.6s}
+.g1 .inner-photo{background-image:linear-gradient(145deg,#ffd166,#ff6b9d)}
+.g2 .inner-photo{background-image:linear-gradient(145deg,#06d6a0,#118ab2)}
+.g3 .inner-photo{background-image:linear-gradient(145deg,#7209b7,#f72585)}
+.glassb.has-photo .inner-photo .em{display:none}
+
+/* ════════ STYLE 3 · BUBBLE RING ORBIT ════════ */
+.orbit-wrap{position:relative;width:min(360px,88vw);aspect-ratio:1}
+.orbit-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:55%;height:55%}
+.orbit-ring{position:absolute;inset:0;animation:spinSlow 22s linear infinite}
+.satellite{position:absolute;width:30%;aspect-ratio:1;animation:spinRev 22s linear infinite}
+.satellite .sat-in{width:100%;height:100%}
+.sat-pos1{top:-2%;left:35%}.sat-pos2{top:32%;right:-3%}.sat-pos3{bottom:-2%;left:38%}.sat-pos4{top:34%;left:-3%}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+.orbit-ring::before{content:'';position:absolute;inset:6%;border:2px dashed rgba(255,255,255,.35);border-radius:50%}
+
+/* ════════ STYLE 4 · PHOTO BALLOONS ════════ */
+.balloon-item{display:flex;flex-direction:column;align-items:center;animation:sway 4.2s ease-in-out infinite;transform-origin:50% 0}
+.balloon-item:nth-child(2){animation-delay:.9s;animation-duration:5s}
+.balloon-item:nth-child(3){animation-delay:1.7s;animation-duration:4.6s}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.balloon-photo{width:150px;height:182px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;border:3px solid rgba(255,255,255,.6);
+  box-shadow:inset -18px -20px 30px rgba(0,0,0,.3),inset 12px 12px 22px rgba(255,255,255,.45),0 20px 32px rgba(0,0,0,.4)}
+.balloon-photo::before{content:'';position:absolute;top:10%;left:14%;width:40%;height:22%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.95),transparent);transform:rotate(-22deg);z-index:2;pointer-events:none;filter:blur(1px)}
+.b1{background-image:linear-gradient(150deg,#ff8fab,#e64980)}
+.b2{background-image:linear-gradient(150deg,#66d9e8,#4361ee);width:132px;height:160px}
+.b3{background-image:linear-gradient(150deg,#ffd43b,#ff922b);width:120px;height:146px}
+.balloon-knot{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:14px solid rgba(255,255,255,.85);margin-top:-3px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.b1+.balloon-knot{border-bottom-color:#e64980}.b2+.balloon-knot{border-bottom-color:#4361ee}.b3+.balloon-knot{border-bottom-color:#ff922b}
+.balloon-string{width:18px;height:64px;border-right:2.5px solid rgba(255,255,255,.75);border-radius:0 60% 0 0;margin-top:2px;animation:stringWave 2.4s ease-in-out infinite}
+@keyframes stringWave{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+
+/* ════════ STYLE 5 · 3D TILT BUBBLE CARDS ════════ */
+.tilt-scene{perspective:900px}
+.tilt-card{width:185px;height:185px;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+.tilt-card .glossy{background-image:linear-gradient(145deg,#a06cd5,#f72585);width:100%;height:100%;animation:none}
+.tilt-card .glare{position:absolute;inset:0;border-radius:50%;background:radial-gradient(320px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.38),transparent 55%);z-index:5;pointer-events:none}
+.tilt-shadow{width:70%;height:16px;margin:20px auto 0;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);border-radius:50%}
+
+
+/* ── real uploaded photos (custom crop position per photo) ── */
+.bubble-photo.bg-photo1,.inner-photo.bg-photo1{background-image:url(photos/photo1.jpg);background-position:50% 8%}
+.bubble-photo.bg-photo2,.inner-photo.bg-photo2{background-image:url(photos/photo2.jpg);background-position:78% 20%}
+.bubble-photo.bg-photo3,.inner-photo.bg-photo3{background-image:url(photos/photo3.jpg);background-position:36% 16%}
+.bubble-photo.bg-photo4,.inner-photo.bg-photo4{background-image:url(photos/photo4.jpg);background-position:30% 12%}
+.bubble-photo.has-photo .em{display:none}
+
+/* review table */
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:.92rem;overflow:hidden;border-radius:16px}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
+th{background:rgba(255,255,255,.12);font-family:'Fredoka';letter-spacing:.04em}
+td:first-child{font-weight:600}
+.stars{color:var(--gold);letter-spacing:.1em;white-space:nowrap}
+.table-scroll{overflow-x:auto;border-radius:16px;border:1px solid rgba(255,255,255,.15)}
+.final-rec{margin-top:34px;background:linear-gradient(135deg,rgba(255,209,102,.18),rgba(255,107,157,.18));border:2px solid var(--gold);border-radius:24px;padding:28px}
+.final-rec h3{color:var(--gold);font-size:1.5rem;margin-bottom:12px;text-align:center}
+.final-rec ul{margin:0 auto 18px 22px;font-weight:300}
+.final-rec li{margin-bottom:8px}
+.final-rec .cta{text-align:center}
+.footer-note{text-align:center;opacity:.55;font-size:.82rem;margin-top:48px}
+@media(max-width:560px){.glossy.s1{width:165px;height:165px}.glassb.g1{width:165px;height:165px}.balloon-photo{width:126px;height:154px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="drop-overlay"><div>📸<br>Drop photos to test<br>the 3D bubbles!</div></div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">Graphics Review · Pick Your Style</span>
+    <h1>3D Bubble Styles for Ravi 🫧</h1>
+    <p>5 real, working graphic styles — now loaded with YOUR 4 photos! 📸 Tap the bubbles, feel the 3D. You can still drop different photos to test other pictures.</p>
+
+    <div class="upload-box">
+      <div class="big">📸</div>
+      <p><strong>Your 4 photos are already inside!</strong> Drop images anywhere on this page to test other photos — every bubble will update so you can judge the true look.</p>
+      <label class="btn btn-primary" for="photo-input">🖼️ Add My Photos</label>
+      <input type="file" id="photo-input" accept="image/*" multiple hidden>
+      <button class="btn btn-ghost" id="reset-btn" type="button">↺ Back to my photos</button>
+    </div>
+
+    <div class="verdict-strip">💡 <strong>My verdict up front:</strong> Style 1 (Glossy) for the Balloon-Pop game + Style 3 (Orbit Ring) for Ravi's hero photo = best wow + fastest on phone. Details &amp; ratings below.</div>
+  </header>
+
+  <!-- STYLE 1 -->
+  <section id="style1">
+    <div class="sec-head">
+      <span class="rank best">⭐ #1 Recommended · Best Overall</span>
+      <h2>Glossy 3D Photo Bubbles</h2>
+      <p>Shiny soap-bubble / candy-ball look: bright highlight, coloured rim-light, deep inner shadow = real 3D sphere feeling. Tap a bubble to pop it!</p>
+    </div>
+    <div class="stage">
+      <div class="stars-bg"></div>
+      <div class="bubble-photo glossy s1 bg-photo4 has-photo" data-pop><span class="em">👦</span><span class="rim"></span><span class="label">Ravi ★</span></div>
+      <div class="bubble-photo glossy s2 bg-photo1 has-photo" data-pop><span class="em">👬</span><span class="rim"></span><span class="label">You + Ravi</span></div>
+      <div class="bubble-photo glossy s3 bg-photo3 has-photo" data-pop><span class="em">🎂</span><span class="rim"></span><span class="label">Best Day</span></div>
+      <div class="bubble-photo glossy s4 bg-photo2 has-photo" data-pop><span class="em">🤣</span><span class="rim"></span><span class="label">That Laugh</span></div>
+      <p class="hint">👆 tap a bubble to pop it · photos float with gentle physics sway</p>
+    </div>
+  </section>
+
+  <!-- STYLE 2 -->
+  <section id="style2">
+    <div class="sec-head">
+      <span class="rank good">Premium / Cinematic</span>
+      <h2>Glass Crystal Bubbles</h2>
+      <p>Transparent glass orbs with a rotating rainbow edge and blurred see-through rim. Photo sits inside like a crystal ball. Most "luxury" look.</p>
+    </div>
+    <div class="stage">
+      <div class="stars-bg"></div>
+      <div class="bubble-photo glassb g1 has-photo" data-pop><div class="inner-photo bg-photo1"><span class="em">👦</span></div><span class="label">Main Photo</span></div>
+      <div class="bubble-photo glassb g2 has-photo" data-pop><div class="inner-photo bg-photo3"><span class="em">🏏</span></div><span class="label">Memory</span></div>
+      <div class="bubble-photo glassb g3 has-photo" data-pop><div class="inner-photo bg-photo2"><span class="em">✈️</span></div><span class="label">Trip</span></div>
+      <p class="hint">👆 tap to pop · rainbow rim slowly rotates around each orb</p>
+    </div>
+  </section>
+
+  <!-- STYLE 3 -->
+  <section id="style3">
+    <div class="sec-head">
+      <span class="rank best">⭐ Best for Hero / Opening</span>
+      <h2>Bubble Ring Orbit</h2>
+      <p>Ravi's main photo in the centre bubble, small memory bubbles orbiting around it like planets. Perfect for the opening "Happy Birthday Ravi" screen.</p>
+    </div>
+    <div class="stage">
+      <div class="stars-bg"></div>
+      <div class="orbit-wrap">
+        <div class="bubble-photo glossy orbit-center bg-photo4 has-photo" data-pop><span class="em">👦</span><span class="rim"></span><span class="label">Ravi ★</span></div>
+        <div class="orbit-ring">
+          <div class="satellite sat-pos1"><div class="bubble-photo glossy sat-in bg-photo1 has-photo" style="width:100%;height:100%"><span class="em" style="font-size:2rem">👬</span><span class="rim"></span></div></div>
+          <div class="satellite sat-pos2"><div class="bubble-photo glossy sat-in bg-photo3 has-photo" style="width:100%;height:100%"><span class="em" style="font-size:2rem">🎂</span><span class="rim"></span></div></div>
+          <div class="satellite sat-pos3"><div class="bubble-photo glossy sat-in bg-photo2 has-photo" style="width:100%;height:100%"><span class="em" style="font-size:2rem">🏏</span><span class="rim"></span></div></div>
+          <div class="satellite sat-pos4"><div class="bubble-photo glossy sat-in bg-photo1 has-photo" style="width:100%;height:100%"><span class="em" style="font-size:2rem">🤣</span><span class="rim"></span></div></div>
+        </div>
+      </div>
+      <p class="hint">👆 centre bubble = Ravi's best photo · 4 memory bubbles keep orbiting upright</p>
+    </div>
+  </section>
+
+  <!-- STYLE 4 -->
+  <section id="style4">
+    <div class="sec-head">
+      <span class="rank good">Playful / Birthday Classic</span>
+      <h2>Photo Balloons</h2>
+      <p>Your photo inside a shiny balloon with knot + wavy string, swaying in the wind. Most "birthday" feeling — ideal for the pop-the-balloon game scene.</p>
+    </div>
+    <div class="stage">
+      <div class="stars-bg"></div>
+      <div class="balloon-item">
+        <div class="bubble-photo balloon-photo b1 bg-photo4 has-photo" data-pop><span class="em">👦</span><span class="label">Ravi</span></div>
+        <div class="balloon-knot"></div><div class="balloon-string"></div><div class="balloon-string" style="height:30px;margin-top:-16px"></div>
+      </div>
+      <div class="balloon-item">
+        <div class="bubble-photo balloon-photo b2 bg-photo1 has-photo" data-pop><span class="em">👬</span><span class="label">Brothers</span></div>
+        <div class="balloon-knot"></div><div class="balloon-string"></div><div class="balloon-string" style="height:30px;margin-top:-16px"></div>
+      </div>
+      <div class="balloon-item">
+        <div class="bubble-photo balloon-photo b3 bg-photo3 has-photo" data-pop><span class="em">🎉</span><span class="label">Party!</span></div>
+        <div class="balloon-knot"></div><div class="balloon-string"></div><div class="balloon-string" style="height:30px;margin-top:-16px"></div>
+      </div>
+      <p class="hint">🎈 in the real site: tap balloon → POP → a reason/wish flies out</p>
+    </div>
+  </section>
+
+  <!-- STYLE 5 -->
+  <section id="style5">
+    <div class="sec-head">
+      <span class="rank good">Interactive / Touch 3D</span>
+      <h2>3D Tilt Bubbles</h2>
+      <p>Bubble tilts in real 3D following your finger/mouse, with a moving shine glare — like holding a glass marble. Move your finger over it!</p>
+    </div>
+    <div class="stage">
+      <div class="stars-bg"></div>
+      <div class="tilt-scene">
+        <div class="tilt-card" id="tilt-card">
+          <div class="bubble-photo glossy bg-photo4 has-photo"><span class="em">👦</span><span class="rim"></span><span class="glare"></span><span class="label">Touch Me!</span></div>
+        </div>
+        <div class="tilt-shadow"></div>
+      </div>
+      <div class="tilt-scene">
+        <div class="tilt-card" id="tilt-card-2">
+          <div class="bubble-photo glossy bg-photo1 has-photo"><span class="em">👬</span><span class="rim"></span><span class="glare"></span><span class="label">Brothers</span></div>
+        </div>
+        <div class="tilt-shadow"></div>
+      </div>
+      <p class="hint">📱 works with finger touch too · shine follows your movement</p>
+    </div>
+  </section>
+
+  <!-- REVIEW TABLE -->
+  <section id="review">
+    <div class="sec-head">
+      <span class="rank good">Honest Review</span>
+      <h2>Which style is best? 📊</h2>
+      <p>Rated for a phone-first birthday surprise opened from WhatsApp.</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Style</th><th>Wow Look</th><th>Photo Friendly</th><th>Phone Speed</th><th>Best Place in Site</th></tr>
+        <tr><td>1 · Glossy 3D Bubbles ⭐</td><td class="stars">★★★★★</td><td>Excellent — any photo, circle crop</td><td>Very fast (pure CSS)</td><td>Balloon-Pop game + Memory Lane</td></tr>
+        <tr><td>2 · Glass Crystal</td><td class="stars">★★★★★</td><td>Great — needs clear centre photo</td><td>Fast (blur is pricier)</td><td>Opening hero / finale background</td></tr>
+        <tr><td>3 · Orbit Ring ⭐</td><td class="stars">★★★★☆</td><td>Excellent — 1 main + 4 small</td><td>Very fast</td><td>Hero "Happy Birthday Ravi" screen</td></tr>
+        <tr><td>4 · Photo Balloons</td><td class="stars">★★★★☆</td><td>Good — faces get cropped taller</td><td>Very fast</td><td>Pop game scene with strings</td></tr>
+        <tr><td>5 · 3D Tilt</td><td class="stars">★★★★☆</td><td>Good</td><td>Fast (JS tilt)</td><td>Single hero bubble interaction</td></tr>
+        <tr><td>Real 3D / Three.js spheres</td><td class="stars">★★★★★</td><td>Needs 360° photo texture — tricky</td><td>Slow on low-end phones ⚠️</td><td>Not recommended for WhatsApp sharing</td></tr>
+      </table>
+    </div>
+
+    <div class="final-rec">
+      <h3>🏆 Final Recommendation — Hybrid Best Graphics</h3>
+      <ul>
+        <li><strong>Opening:</strong> Style 3 Orbit Ring — Ravi's best photo centre, memory bubbles orbiting, confetti cannons</li>
+        <li><strong>Balloon Game:</strong> Style 1 Glossy bubbles (or Style 4 balloons) — pop each → reason/wish appears, last pop = secret photo surprise</li>
+        <li><strong>Memory Lane:</strong> Style 2 Glass bubbles floating on starry background + tap to enlarge fullscreen</li>
+        <li><strong>Finale:</strong> All bubbles float up behind headline while fireworks explode on tap</li>
+        <li>All CSS-based = loads instantly, works offline, smooth on any phone — no heavy 3D library needed</li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-primary" href="index.html">← Back to current site V1</a>
+      </div>
+      <p style="text-align:center;margin-top:16px;font-weight:300;font-size:.92rem">Tell me: <strong>"Use hybrid plan"</strong>, or pick one style number (1–5) — and share photos when ready! 📸</p>
+    </div>
+  </section>
+
+  <p class="footer-note">Graphics review for Ravi's birthday surprise · Drop photos anywhere on this page to test live</p>
+</div>
+
+<script>
+/* ── photo upload: apply to every bubble ── */
+const bubbleEls = document.querySelectorAll('.bubble-photo');
+const glassInners = document.querySelectorAll('.glassb .inner-photo');
+function applyPhotos(files){
+  const imgs = [...files].filter(f=>f.type.startsWith('image/'));
+  if(!imgs.length) return;
+  const urls = imgs.map(f=>URL.createObjectURL(f));
+  bubbleEls.forEach((el,i)=>{
+    const url = urls[i % urls.length];
+    const inner = el.querySelector('.inner-photo');
+    if(inner){ inner.style.backgroundImage = `url(${url})`; el.classList.add('has-photo'); }
+    else { el.style.backgroundImage = `url(${url})`; el.classList.add('has-photo'); }
+  });
+  document.querySelector('.verdict-strip').innerHTML = '📸 <strong>Your photos are in!</strong> Now scroll and judge each style with real photos — this is exactly how Ravi will see them.';
+}
+document.getElementById('photo-input').addEventListener('change', e=>applyPhotos(e.target.files));
+document.getElementById('reset-btn').addEventListener('click', ()=>{
+  bubbleEls.forEach(el=>{
+    el.classList.remove('has-photo');
+    const inner = el.querySelector('.inner-photo');
+    if(inner) inner.style.backgroundImage='';
+    else el.style.backgroundImage='';
+  });
+});
+addEventListener('dragenter', e=>{e.preventDefault(); document.body.classList.add('dragging');});
+addEventListener('dragover', e=>e.preventDefault());
+addEventListener('dragleave', e=>{ if(e.relatedTarget===null) document.body.classList.remove('dragging'); });
+addEventListener('drop', e=>{ e.preventDefault(); document.body.classList.remove('dragging'); applyPhotos(e.dataTransfer.files); });
+
+/* ── bubble pop ── */
+document.querySelectorAll('[data-pop]').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    if(el.classList.contains('popping')) return;
+    const parent = el.parentElement;
+    const r = el.getBoundingClientRect(), pr = parent.getBoundingClientRect();
+    for(let i=0;i<10;i++){
+      const bit=document.createElement('span'); bit.className='burst-bit';
+      bit.textContent=['✨','⭐','🎉','💖'][i%4];
+      bit.style.left=(r.left-pr.left+r.width/2)+'px'; bit.style.top=(r.top-pr.top+r.height/2)+'px';
+      bit.style.setProperty('--dx',(Math.random()*170-85)+'px'); bit.style.setProperty('--dy',(Math.random()*-140-20)+'px');
+      parent.style.position='relative'; parent.appendChild(bit); setTimeout(()=>bit.remove(),750);
+    }
+    el.classList.add('popping');
+    setTimeout(()=>{ el.classList.remove('popping'); },500);
+    if(navigator.vibrate) navigator.vibrate(35);
+  });
+});
+
+/* ── 3D tilt ── */
+function makeTilt(cardId){
+  const card=document.getElementById(cardId); if(!card) return;
+  const bubble=card.querySelector('.bubble-photo'), glare=card.querySelector('.glare');
+  function tilt(x,y){
+    const r=card.getBoundingClientRect();
+    const px=(x-r.left)/r.width, py=(y-r.top)/r.height;
+    const rx=(0.5-py)*26, ry=(px-0.5)*26;
+    card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) scale(1.05)`;
+    if(glare){ glare.style.setProperty('--gx',(px*100)+'%'); glare.style.setProperty('--gy',(py*100)+'%'); }
+    bubble.style.animation='none';
+  }
+  card.addEventListener('mousemove', e=>tilt(e.clientX,e.clientY));
+  card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+  card.addEventListener('touchmove', e=>{ const t=e.touches[0]; tilt(t.clientX,t.clientY); }, {passive:true});
+  card.addEventListener('touchend', ()=>{ card.style.transform=''; });
+}
+makeTilt('tilt-card'); makeTilt('tilt-card-2');
+</script>
+</body>
+</html>
