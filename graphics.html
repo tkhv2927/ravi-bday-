@@ -118,6 +118,14 @@ section{margin-top:70px}
 .tilt-card .glare{position:absolute;inset:0;border-radius:50%;background:radial-gradient(320px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.38),transparent 55%);z-index:5;pointer-events:none}
 .tilt-shadow{width:70%;height:16px;margin:20px auto 0;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);border-radius:50%}
 
+
+/* ── real uploaded photos (custom crop position per photo) ── */
+.bubble-photo.bg-photo1,.inner-photo.bg-photo1{background-image:url(photos/photo1.jpg);background-position:50% 8%}
+.bubble-photo.bg-photo2,.inner-photo.bg-photo2{background-image:url(photos/photo2.jpg);background-position:78% 20%}
+.bubble-photo.bg-photo3,.inner-photo.bg-photo3{background-image:url(photos/photo3.jpg);background-position:36% 16%}
+.bubble-photo.bg-photo4,.inner-photo.bg-photo4{background-image:url(photos/photo4.jpg);background-position:30% 12%}
+.bubble-photo.has-photo .em{display:none}
+
 /* review table */
 table{width:100%;border-collapse:collapse;margin-top:26px;font-size:.92rem;overflow:hidden;border-radius:16px}
 th,td{padding:13px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -142,14 +150,14 @@ td:first-child{font-weight:600}
   <header class="hero">
     <span class="badge">Graphics Review · Pick Your Style</span>
     <h1>3D Bubble Styles for Ravi 🫧</h1>
-    <p>5 real, working graphic styles — tap the bubbles, feel the 3D. Then drop YOUR photos on this page and see your own pictures inside every style!</p>
+    <p>5 real, working graphic styles — now loaded with YOUR 4 photos! 📸 Tap the bubbles, feel the 3D. You can still drop different photos to test other pictures.</p>
 
     <div class="upload-box">
       <div class="big">📸</div>
-      <p><strong>Test with your real photos:</strong> drop images anywhere on this page — or tap below. Every bubble will update with your photos so you can judge the true look.</p>
+      <p><strong>Your 4 photos are already inside!</strong> Drop images anywhere on this page to test other photos — every bubble will update so you can judge the true look.</p>
       <label class="btn btn-primary" for="photo-input">🖼️ Add My Photos</label>
       <input type="file" id="photo-input" accept="image/*" multiple hidden>
-      <button class="btn btn-ghost" id="reset-btn" type="button">↺ Reset samples</button>
+      <button class="btn btn-ghost" id="reset-btn" type="button">↺ Back to my photos</button>
     </div>
 
     <div class="verdict-strip">💡 <strong>My verdict up front:</strong> Style 1 (Glossy) for the Balloon-Pop game + Style 3 (Orbit Ring) for Ravi's hero photo = best wow + fastest on phone. Details &amp; ratings below.</div>
@@ -164,10 +172,10 @@ td:first-child{font-weight:600}
     </div>
     <div class="stage">
       <div class="stars-bg"></div>
-      <div class="bubble-photo glossy s1" data-pop><span class="em">👦</span><span class="rim"></span><span class="label">Ravi ★</span></div>
-      <div class="bubble-photo glossy s2" data-pop><span class="em">👬</span><span class="rim"></span><span class="label">You + Ravi</span></div>
-      <div class="bubble-photo glossy s3" data-pop><span class="em">🎂</span><span class="rim"></span><span class="label">Best Day</span></div>
-      <div class="bubble-photo glossy s4" data-pop><span class="em">🤣</span><span class="rim"></span><span class="label">That Laugh</span></div>
+      <div class="bubble-photo glossy s1 bg-photo4 has-photo" data-pop><span class="em">👦</span><span class="rim"></span><span class="label">Ravi ★</span></div>
+      <div class="bubble-photo glossy s2 bg-photo1 has-photo" data-pop><span class="em">👬</span><span class="rim"></span><span class="label">You + Ravi</span></div>
+      <div class="bubble-photo glossy s3 bg-photo3 has-photo" data-pop><span class="em">🎂</span><span class="rim"></span><span class="label">Best Day</span></div>
+      <div class="bubble-photo glossy s4 bg-photo2 has-photo" data-pop><span class="em">🤣</span><span class="rim"></span><span class="label">That Laugh</span></div>
       <p class="hint">👆 tap a bubble to pop it · photos float with gentle physics sway</p>
     </div>
   </section>
@@ -181,9 +189,9 @@ td:first-child{font-weight:600}
     </div>
     <div class="stage">
       <div class="stars-bg"></div>
-      <div class="bubble-photo glassb g1" data-pop><div class="inner-photo"><span class="em">👦</span></div><span class="label">Main Photo</span></div>
-      <div class="bubble-photo glassb g2" data-pop><div class="inner-photo"><span class="em">🏏</span></div><span class="label">Memory</span></div>
-      <div class="bubble-photo glassb g3" data-pop><div class="inner-photo"><span class="em">✈️</span></div><span class="label">Trip</span></div>
+      <div class="bubble-photo glassb g1 has-photo" data-pop><div class="inner-photo bg-photo1"><span class="em">👦</span></div><span class="label">Main Photo</span></div>
+      <div class="bubble-photo glassb g2 has-photo" data-pop><div class="inner-photo bg-photo3"><span class="em">🏏</span></div><span class="label">Memory</span></div>
+      <div class="bubble-photo glassb g3 has-photo" data-pop><div class="inner-photo bg-photo2"><span class="em">✈️</span></div><span class="label">Trip</span></div>
       <p class="hint">👆 tap to pop · rainbow rim slowly rotates around each orb</p>
     </div>
   </section>
@@ -198,12 +206,12 @@ td:first-child{font-weight:600}
     <div class="stage">
       <div class="stars-bg"></div>
       <div class="orbit-wrap">
-        <div class="bubble-photo glossy orbit-center" data-pop><span class="em">👦</span><span class="rim"></span><span class="label">Ravi ★</span></div>
+        <div class="bubble-photo glossy orbit-center bg-photo4 has-photo" data-pop><span class="em">👦</span><span class="rim"></span><span class="label">Ravi ★</span></div>
         <div class="orbit-ring">
-          <div class="satellite sat-pos1"><div class="bubble-photo glossy sat-in" style="width:100%;height:100%;background-image:linear-gradient(145deg,#4ecdc4,#4361ee)"><span class="em" style="font-size:2rem">👬</span><span class="rim"></span></div></div>
-          <div class="satellite sat-pos2"><div class="bubble-photo glossy sat-in" style="width:100%;height:100%;background-image:linear-gradient(145deg,#ff9f45,#ff6b9d)"><span class="em" style="font-size:2rem">🎂</span><span class="rim"></span></div></div>
-          <div class="satellite sat-pos3"><div class="bubble-photo glossy sat-in" style="width:100%;height:100%;background-image:linear-gradient(145deg,#ffd166,#ff922b)"><span class="em" style="font-size:2rem">🏏</span><span class="rim"></span></div></div>
-          <div class="satellite sat-pos4"><div class="bubble-photo glossy sat-in" style="width:100%;height:100%;background-image:linear-gradient(145deg,#06d6a0,#118ab2)"><span class="em" style="font-size:2rem">🤣</span><span class="rim"></span></div></div>
+          <div class="satellite sat-pos1"><div class="bubble-photo glossy sat-in bg-photo1 has-photo" style="width:100%;height:100%"><span class="em" style="font-size:2rem">👬</span><span class="rim"></span></div></div>
+          <div class="satellite sat-pos2"><div class="bubble-photo glossy sat-in bg-photo3 has-photo" style="width:100%;height:100%"><span class="em" style="font-size:2rem">🎂</span><span class="rim"></span></div></div>
+          <div class="satellite sat-pos3"><div class="bubble-photo glossy sat-in bg-photo2 has-photo" style="width:100%;height:100%"><span class="em" style="font-size:2rem">🏏</span><span class="rim"></span></div></div>
+          <div class="satellite sat-pos4"><div class="bubble-photo glossy sat-in bg-photo1 has-photo" style="width:100%;height:100%"><span class="em" style="font-size:2rem">🤣</span><span class="rim"></span></div></div>
         </div>
       </div>
       <p class="hint">👆 centre bubble = Ravi's best photo · 4 memory bubbles keep orbiting upright</p>
@@ -220,15 +228,15 @@ td:first-child{font-weight:600}
     <div class="stage">
       <div class="stars-bg"></div>
       <div class="balloon-item">
-        <div class="bubble-photo balloon-photo b1" data-pop><span class="em">👦</span><span class="label">Ravi</span></div>
+        <div class="bubble-photo balloon-photo b1 bg-photo4 has-photo" data-pop><span class="em">👦</span><span class="label">Ravi</span></div>
         <div class="balloon-knot"></div><div class="balloon-string"></div><div class="balloon-string" style="height:30px;margin-top:-16px"></div>
       </div>
       <div class="balloon-item">
-        <div class="bubble-photo balloon-photo b2" data-pop><span class="em">👬</span><span class="label">Brothers</span></div>
+        <div class="bubble-photo balloon-photo b2 bg-photo1 has-photo" data-pop><span class="em">👬</span><span class="label">Brothers</span></div>
         <div class="balloon-knot"></div><div class="balloon-string"></div><div class="balloon-string" style="height:30px;margin-top:-16px"></div>
       </div>
       <div class="balloon-item">
-        <div class="bubble-photo balloon-photo b3" data-pop><span class="em">🎉</span><span class="label">Party!</span></div>
+        <div class="bubble-photo balloon-photo b3 bg-photo3 has-photo" data-pop><span class="em">🎉</span><span class="label">Party!</span></div>
         <div class="balloon-knot"></div><div class="balloon-string"></div><div class="balloon-string" style="height:30px;margin-top:-16px"></div>
       </div>
       <p class="hint">🎈 in the real site: tap balloon → POP → a reason/wish flies out</p>
@@ -246,13 +254,13 @@ td:first-child{font-weight:600}
       <div class="stars-bg"></div>
       <div class="tilt-scene">
         <div class="tilt-card" id="tilt-card">
-          <div class="bubble-photo glossy"><span class="em">👦</span><span class="rim"></span><span class="glare"></span><span class="label">Touch Me!</span></div>
+          <div class="bubble-photo glossy bg-photo4 has-photo"><span class="em">👦</span><span class="rim"></span><span class="glare"></span><span class="label">Touch Me!</span></div>
         </div>
         <div class="tilt-shadow"></div>
       </div>
       <div class="tilt-scene">
         <div class="tilt-card" id="tilt-card-2">
-          <div class="bubble-photo glossy" style="background-image:linear-gradient(145deg,#4ecdc4,#4361ee)"><span class="em">👬</span><span class="rim"></span><span class="glare"></span><span class="label">Brothers</span></div>
+          <div class="bubble-photo glossy bg-photo1 has-photo"><span class="em">👬</span><span class="rim"></span><span class="glare"></span><span class="label">Brothers</span></div>
         </div>
         <div class="tilt-shadow"></div>
       </div>
