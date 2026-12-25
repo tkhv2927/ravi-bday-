@@ -183,3 +183,16 @@ Commercial sites sell exactly this: *"instead of a flat image they glance at onc
 - Cyril3003/basic-bday-celeb (`?name=` shareable links) — https://github.com/Cyril3003/basic-bday-celeb
 - amelianevtmt-do/Happy-Birthday-baby (timeline, quiz, reasons config) — https://github.com/amelianevtmt-do/Happy-Birthday-baby
 - Web design trends 2026 — https://reallygooddesigns.com/web-design-trends-2026/
+
+---
+
+## 7. YouTube tutorials found (added in second pass)
+
+- "Birthday Card Website Project for Beginners | HTML CSS JS (Step by Step)" — full 28-minute animated card tutorial — https://www.youtube.com/watch?v=Y6Jc2QQfA8Y
+- "How to make a website for your girlfriend's birthday" — cute/unique birthday wish website in HTML/CSS/JS with live demo — https://www.youtube.com/watch?v=KIUQJ40TyyU
+- "Make A Birthday Special Surprise! CSS, Anime JS And HTML" — animated birthday designs with Anime JS — https://www.youtube.com/watch?v=NzXVjuWAF8Q
+- "I Built a Unique Birthday Wish Website for Someone Special" — built from scratch in HTML/CSS/JS as a surprise gift — https://www.youtube.com/watch?v=sr35g6j0er8
+- "Happy Birthday Website Using HTML CSS JavaScript | AI Prompt | Full Animation" (Short) — https://www.youtube.com/shorts/lsY8xmw_sLI
+- Physical-card inspiration (confetti shooter, pop-up balloons, rotating cards) — useful interaction ideas to translate to web taps — https://www.youtube.com/shorts/TB7dD-L0Gy8 , https://www.youtube.com/watch?v=HqAJDtESxKc
+
+**Pattern across YouTube + GitHub recreations:** animated greeting → tap/open surprise → balloons/confetti → cake/wish → personal message/card reveal → celebration finale, all vanilla HTML/CSS/JS, personalized by changing name + message + photos.
