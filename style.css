@@ -234,6 +234,9 @@ main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding
 .lightbox p { margin-top: 16px; font-family: var(--font-hand); font-size: 1.5rem; color: var(--gold); }
 .lb-close { margin-top: 18px; padding: 10px 26px; border-radius: 999px; border: 2px solid var(--gold); background: none; color: var(--gold); font-weight: 700; cursor: pointer; }
 
+/* make the hidden attribute always win over component display rules */
+[hidden] { display: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
